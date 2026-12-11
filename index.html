@@ -35,7 +35,7 @@ layout: default
     {%- for b in home_books limit: 6 %}
     <li>
       <a href="{{ b.url | relative_url }}">
-        <span class="label">{{ b.category }}</span>
+        <span class="label">{{ b.genre }}</span>
         <span class="title">{{ b.title }}</span>
         <span class="by">{{ b.author }}</span>
       </a>

@@ -1,0 +1,13 @@
+{%- comment -%} Takes include.books; sets sorted_books: by author surname (author_sort when given), then year first published, then title. {%- endcomment -%}
+{%- assign sba_keys = "" | split: "" -%}
+{%- for b in include.books -%}
+  {%- if b.author_sort -%}{%- assign sba_sk = b.author_sort -%}{%- else -%}{%- assign sba_sk = b.author | split: " " | last -%}{%- endif -%}
+  {%- capture sba_key -%}{{ sba_sk | downcase }}~{{ b.author | downcase }}~{{ b.year_published | prepend: "0000" | slice: -4, 4 }}~{{ b.title | downcase }}#{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign sba_keys = sba_keys | push: sba_key -%}
+{%- endfor -%}
+{%- assign sba_keys = sba_keys | sort -%}
+{%- assign sorted_books = "" | split: "" -%}
+{%- for k in sba_keys -%}
+  {%- assign sba_i = k | split: "#" | last | plus: 0 -%}
+  {%- assign sorted_books = sorted_books | push: include.books[sba_i] -%}
+{%- endfor -%}

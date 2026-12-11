@@ -1,33 +1,128 @@
 ---
 layout: default
 title: Bookshelf
-filter: true
+shelf: true
 ---
 {%- assign n = site.books.size -%}
+{%- assign favs = site.books | where: "favorite", true -%}
 <header class="page-head">
   <h1>Bookshelf</h1>
   {%- if n > 0 %}
-  <p class="label count" data-count="shelf" data-one="book" data-many="books" aria-live="polite">{{ n }} {% if n == 1 %}book{% else %}books{% endif %}</p>
+  <p class="label count" data-count data-all="{{ n }}" data-favs="{{ favs.size }}" aria-live="polite">{{ n }} {% if n == 1 %}book{% else %}books{% endif %}</p>
   {%- endif %}
 </header>
 {%- if n > 0 %}
-{%- assign cats = site.books | map: "category" | compact | uniq | sort %}
-{%- assign favs = site.books | where: "favorite", true %}
-<div class="filter" data-filter-bar="shelf" role="group" aria-label="Show" hidden>
-  <button type="button" data-filter="all" aria-pressed="true">All</button>
+<div class="shelf-controls" data-shelf-controls hidden>
+  <div class="control-row" role="group" aria-label="Shelves by">
+    <span class="label">Shelves by</span>
+    <button type="button" data-view="author" aria-pressed="true">Author</button>
+    <button type="button" data-view="genre" aria-pressed="false">Genre</button>
+    <button type="button" data-view="topic" aria-pressed="false">Topic</button>
+    <button type="button" data-view="language" aria-pressed="false">Language</button>
+  </div>
   {%- if favs.size > 0 %}
-  <button type="button" data-filter="favorite" aria-pressed="false">Favorites</button>
+  <div class="control-row">
+    <button type="button" data-favorites aria-pressed="false">Favorites only</button>
+  </div>
   {%- endif %}
-  {%- for c in cats %}
-  <button type="button" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
-  {%- endfor %}
 </div>
-<div id="shelf" class="shelf">
-  <ul class="book-list">
-    {%- for b in site.books %}
-    {% include book-row.html book=b %}
+
+<div class="shelves" data-shelves>
+
+  {%- comment -%} Author shelves {%- endcomment %}
+  <div data-panel="author">
+    {%- assign author_groups = site.books | group_by: "author" -%}
+    {%- assign ag_keys = "" | split: "" -%}
+    {%- for g in author_groups -%}
+      {%- assign g_first = g.items | first -%}
+      {%- if g_first.author_sort -%}{%- assign ag_sk = g_first.author_sort -%}{%- else -%}{%- assign ag_sk = g.name | split: " " | last -%}{%- endif -%}
+      {%- capture ag_key -%}{{ ag_sk | downcase }}~{{ g.name | downcase }}#{{ forloop.index0 }}{%- endcapture -%}
+      {%- assign ag_keys = ag_keys | push: ag_key -%}
+    {%- endfor -%}
+    {%- assign ag_keys = ag_keys | sort -%}
+    {%- for k in ag_keys %}
+    {%- assign gi = k | split: "#" | last | plus: 0 %}
+    {%- assign g = author_groups[gi] %}
+    {%- assign shelf_books = g.items | sort: "year_published", "last" %}
+    <section class="shelf" data-shelf>
+      <div class="shelf-head">
+        <h2 class="shelf-name">{{ g.name }}</h2>
+        <p class="label">{{ shelf_books.size }} {% if shelf_books.size == 1 %}book{% else %}books{% endif %}</p>
+      </div>
+      <ul class="spines">
+        {%- for b in shelf_books %}
+        {% include spine.html book=b %}
+        {%- endfor %}
+      </ul>
+    </section>
     {%- endfor %}
-  </ul>
+  </div>
+
+  {%- comment -%} Genre shelves {%- endcomment %}
+  <div data-panel="genre" hidden>
+    {%- assign genre_groups = site.books | group_by: "genre" | sort: "name" -%}
+    {%- for g in genre_groups %}
+    {% include sort-by-author.html books=g.items %}
+    <section class="shelf" data-shelf>
+      <div class="shelf-head">
+        <h2 class="shelf-name">{% if g.name == "" or g.name == nil %}Other{% else %}{{ g.name }}{% endif %}</h2>
+        <p class="label">{{ sorted_books.size }} {% if sorted_books.size == 1 %}book{% else %}books{% endif %}</p>
+      </div>
+      <ul class="spines">
+        {%- for b in sorted_books %}
+        {% include spine.html book=b show_author=true %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+
+  {%- comment -%} Topic shelves {%- endcomment %}
+  <div data-panel="topic" hidden>
+    {%- assign all_topics = site.books | map: "topics" | join: "|" | split: "|" | uniq | sort -%}
+    {%- for t in all_topics %}
+    {%- if t != "" %}
+    {%- assign topic_books = site.books | where_exp: "b", "b.topics contains t" %}
+    {% include sort-by-author.html books=topic_books %}
+    <section class="shelf" data-shelf>
+      <div class="shelf-head">
+        <h2 class="shelf-name">{{ t }}</h2>
+        <p class="label">{{ sorted_books.size }} {% if sorted_books.size == 1 %}book{% else %}books{% endif %}</p>
+      </div>
+      <ul class="spines">
+        {%- for b in sorted_books %}
+        {% include spine.html book=b show_author=true %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+
+  {%- comment -%} Language shelves: the order in _config.yml, then any other language {%- endcomment %}
+  <div data-panel="language" hidden>
+    {%- assign used_langs = site.books | map: "language" | compact | uniq | sort -%}
+    {%- assign lang_order = site.bookshelf_languages -%}
+    {%- for l in used_langs -%}{%- unless lang_order contains l -%}{%- assign lang_order = lang_order | push: l -%}{%- endunless -%}{%- endfor -%}
+    {%- for l in lang_order %}
+    {%- assign lang_books = site.books | where: "language", l %}
+    {%- if lang_books.size > 0 %}
+    {% include sort-by-author.html books=lang_books %}
+    <section class="shelf" data-shelf>
+      <div class="shelf-head">
+        <h2 class="shelf-name">{{ l }}</h2>
+        <p class="label">{{ sorted_books.size }} {% if sorted_books.size == 1 %}book{% else %}books{% endif %}</p>
+      </div>
+      <ul class="spines">
+        {%- for b in sorted_books %}
+        {% include spine.html book=b show_author=true %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+  </div>
+
 </div>
 {%- else %}
 <p class="empty">No books listed yet.</p>

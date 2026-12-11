@@ -32,6 +32,11 @@ defaults:
     values:
       layout: post
 
+bookshelf_languages:
+  - English
+  - Russian
+  - German
+
 journal_categories:
   - Literature
   - Music

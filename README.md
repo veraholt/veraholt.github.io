@@ -12,13 +12,15 @@ title: Book Title
 author: Author Name
 translator: Translator Name
 year_published: 1900
-category: Fiction
+genre: Novel
+topics: [Memory, War]
+language: English
 favorite: false
 ---
 The note on the book goes here, in Markdown.
 ```
 
-`translator` is left out when the book was written in English.
+`translator` is left out when the book was read in its original language. `language` is the language the book was read in: English, Russian or German. `topics` takes any number of topics. The Bookshelf puts each author on a shelf and regroups the books by genre, topic or language. When an author's surname is more than the last word of the name, `author_sort` sets it, for example `author_sort: Tomasi di Lampedusa`.
 
 ## Journal
 

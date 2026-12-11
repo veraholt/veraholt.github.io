@@ -14,8 +14,17 @@ layout: default
     {%- if page.year_published %}
     <div><dt>First published</dt><dd>{{ page.year_published }}</dd></div>
     {%- endif %}
-    {%- if page.category %}
-    <div><dt>Category</dt><dd>{{ page.category }}{% if page.favorite == true %}<span class="fav">Favorite</span>{% endif %}</dd></div>
+    {%- if page.genre %}
+    <div><dt>Genre</dt><dd>{{ page.genre }}</dd></div>
+    {%- endif %}
+    {%- if page.topics and page.topics.size > 0 %}
+    <div><dt>Topics</dt><dd>{{ page.topics | join: ", " }}</dd></div>
+    {%- endif %}
+    {%- if page.language %}
+    <div><dt>Language</dt><dd>{{ page.language }}</dd></div>
+    {%- endif %}
+    {%- if page.favorite == true %}
+    <div><dt>Shelf</dt><dd class="fav-dd">Favorite</dd></div>
     {%- endif %}
   </dl>
   <div class="prose">

@@ -1,0 +1,11 @@
+{%- assign sb = include.book -%}
+<li class="spine" data-fav="{% if sb.favorite == true %}true{% else %}false{% endif %}">
+  <a href="{{ sb.url | relative_url }}">
+    <span class="title">{{ sb.title }}</span>
+    <span class="foot">
+      {%- if sb.favorite == true %}<span class="fav">Favorite</span>{% endif %}
+      {%- if include.show_author %}<span class="by">{{ sb.author }}</span>{% endif %}
+      <span class="label">{% if sb.year_published %}{{ sb.year_published }}{% endif %}{% if sb.year_published and sb.language %}<span class="dot" aria-hidden="true"></span>{% endif %}{% if sb.language %}{{ sb.language }}{% endif %}</span>
+    </span>
+  </a>
+</li>
