@@ -1,13 +1,11 @@
 ---
 layout: default
 title: Bookshelf
-description: Every book I have read, with a note on each.
 filter: true
 ---
 {%- assign n = site.books.size -%}
 <header class="page-head">
   <h1>Bookshelf</h1>
-  <p class="lead">Every book I have read, with a note on each.</p>
   {%- if n > 0 %}
   <p class="label count" data-count="shelf" data-one="book" data-many="books" aria-live="polite">{{ n }} {% if n == 1 %}book{% else %}books{% endif %}</p>
   {%- endif %}

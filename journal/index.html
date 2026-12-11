@@ -1,13 +1,11 @@
 ---
 layout: default
 title: Journal
-description: Notes on literature, music, film and fashion.
 filter: true
 ---
 {%- assign n = site.posts.size -%}
 <header class="page-head">
   <h1>Journal</h1>
-  <p class="lead">Notes on literature, music, film and fashion.</p>
   {%- if n > 0 %}
   <p class="label count" data-count="entries" data-one="entry" data-many="entries" aria-live="polite">{{ n }} {% if n == 1 %}entry{% else %}entries{% endif %}</p>
   {%- endif %}
