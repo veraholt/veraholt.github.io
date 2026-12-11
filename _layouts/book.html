@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article class="book">
+  <header class="page-head">
+    <p class="label crumb"><a href="{{ '/bookshelf/' | relative_url }}">Bookshelf</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="author">{{ page.author }}</p>
+  </header>
+  <dl class="facts">
+    {%- if page.translator %}
+    <div><dt>Translated by</dt><dd>{{ page.translator }}</dd></div>
+    {%- endif %}
+    {%- if page.year_published %}
+    <div><dt>First published</dt><dd>{{ page.year_published }}</dd></div>
+    {%- endif %}
+    {%- if page.category %}
+    <div><dt>Category</dt><dd>{{ page.category }}{% if page.favorite == true %}<span class="fav">Favorite</span>{% endif %}</dd></div>
+    {%- endif %}
+  </dl>
+  <div class="prose">
+{{ content }}
+  </div>
+  <p class="back label"><a href="{{ '/bookshelf/' | relative_url }}">All books</a></p>
+</article>

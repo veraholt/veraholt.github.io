@@ -1,0 +1,36 @@
+---
+layout: default
+title: Bookshelf
+description: Every book I have read, with a note on each.
+filter: true
+---
+{%- assign n = site.books.size -%}
+<header class="page-head">
+  <h1>Bookshelf</h1>
+  <p class="lead">Every book I have read, with a note on each.</p>
+  {%- if n > 0 %}
+  <p class="label count" data-count="shelf" data-one="book" data-many="books" aria-live="polite">{{ n }} {% if n == 1 %}book{% else %}books{% endif %}</p>
+  {%- endif %}
+</header>
+{%- if n > 0 %}
+{%- assign cats = site.books | map: "category" | compact | uniq | sort %}
+{%- assign favs = site.books | where: "favorite", true %}
+<div class="filter" data-filter-bar="shelf" role="group" aria-label="Show" hidden>
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  {%- if favs.size > 0 %}
+  <button type="button" data-filter="favorite" aria-pressed="false">Favorites</button>
+  {%- endif %}
+  {%- for c in cats %}
+  <button type="button" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
+  {%- endfor %}
+</div>
+<div id="shelf" class="shelf">
+  <ul class="book-list">
+    {%- for b in site.books %}
+    {% include book-row.html book=b %}
+    {%- endfor %}
+  </ul>
+</div>
+{%- else %}
+<p class="empty">No books listed yet.</p>
+{%- endif %}

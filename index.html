@@ -1,0 +1,49 @@
+---
+layout: default
+---
+<h1 class="visually-hidden">Vera Holt</h1>
+<p class="home-lead">The Bookshelf lists every book I have read, with a note on each. The Journal holds my notes on literature, music, film and fashion.</p>
+
+<section class="home-section" aria-labelledby="home-journal">
+  <div class="section-head">
+    <h2 id="home-journal" class="label">Journal</h2>
+    {%- if site.posts.size > 0 %}
+    <a class="label" href="{{ '/journal/' | relative_url }}">All entries</a>
+    {%- endif %}
+  </div>
+  {%- if site.posts.size > 0 %}
+  <ul class="entry-list">
+    {%- for post in site.posts limit: 4 %}
+    {% include entry.html post=post %}
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="empty">No entries yet.</p>
+  {%- endif %}
+</section>
+
+{%- assign home_favs = site.books | where: "favorite", true %}
+<section class="home-section" aria-labelledby="home-books">
+  <div class="section-head">
+    <h2 id="home-books" class="label">{% if home_favs.size > 0 %}Favorites{% else %}Bookshelf{% endif %}</h2>
+    {%- if site.books.size > 0 %}
+    <a class="label" href="{{ '/bookshelf/' | relative_url }}">All books</a>
+    {%- endif %}
+  </div>
+  {%- if site.books.size > 0 %}
+  {%- if home_favs.size > 0 %}{% assign home_books = home_favs %}{% else %}{% assign home_books = site.books %}{% endif %}
+  <ul class="shelf-grid">
+    {%- for b in home_books limit: 6 %}
+    <li>
+      <a href="{{ b.url | relative_url }}">
+        <span class="label">{{ b.category }}</span>
+        <span class="title">{{ b.title }}</span>
+        <span class="by">{{ b.author }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="empty">No books listed yet.</p>
+  {%- endif %}
+</section>

@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo/small-vera-holt-wordmark-ink.svg' | relative_url }}" alt="Vera Holt" width="172" height="20"></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="{{ '/bookshelf/' | relative_url }}"{% if page.url contains '/bookshelf/' %} aria-current="page"{% endif %}>Bookshelf</a></li>
+        <li><a href="{{ '/journal/' | relative_url }}"{% if page.url contains '/journal/' %} aria-current="page"{% endif %}>Journal</a></li>
+        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

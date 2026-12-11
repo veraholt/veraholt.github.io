@@ -1,0 +1,8 @@
+{%- assign b = include.book -%}
+<li data-item data-category="{{ b.category | slugify }}" data-favorite="{% if b.favorite == true %}true{% else %}false{% endif %}">
+  <a class="book-row" href="{{ b.url | relative_url }}">
+    <span class="title">{{ b.title }}</span>
+    <span class="by">{{ b.author }}{% if b.translator %}, translated by {{ b.translator }}{% endif %}</span>
+    <span class="meta">{% if b.favorite == true %}<span class="fav">Favorite</span>{% endif %}<span class="label">{{ b.category }}</span></span>
+  </a>
+</li>

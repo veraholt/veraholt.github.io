@@ -1,0 +1,54 @@
+title: Vera Holt
+description: Every book I have read, with a note on each, and a journal on literature, music, film and fashion.
+url: https://veraholt.github.io
+baseurl: ""
+lang: en_US
+author: Vera Holt
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+permalink: /journal/:title/
+
+collections:
+  books:
+    output: true
+    permalink: /bookshelf/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/social.png
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+journal_categories:
+  - Literature
+  - Music
+  - Film
+  - Fashion
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

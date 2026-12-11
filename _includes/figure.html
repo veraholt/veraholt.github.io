@@ -1,0 +1,6 @@
+<figure>
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" loading="lazy">
+  {%- if include.caption or include.credit %}
+  <figcaption>{% if include.caption %}{{ include.caption }}{% endif %}{% if include.credit %}<span class="credit">{{ include.credit }}</span>{% endif %}</figcaption>
+  {%- endif %}
+</figure>

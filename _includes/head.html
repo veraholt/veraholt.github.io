@@ -1,0 +1,26 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F4EE">
+{%- if page.collection == "books" %}
+{%- capture book_desc -%}{%- if page.description -%}{{ page.description }}{%- else -%}{{ page.content | strip_html | normalize_whitespace | truncate: 160 }}{%- endif -%}{%- endcapture %}
+<title>{{ page.title | escape }}, {{ page.author | escape }} | {{ site.title }}</title>
+<meta name="description" content="{{ book_desc | strip | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }}, {{ page.author | escape }}">
+<meta property="og:description" content="{{ book_desc | strip | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.image | absolute_url }}">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+{% seo %}
+{%- endif %}
+<link rel="preload" href="{{ '/assets/fonts/bodoni-moda/bodoni-moda-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/tenor-sans/tenor-sans-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+{% feed_meta %}
