@@ -1,6 +1,6 @@
 # Vera Holt
 
-Source of [veraholt.github.io](https://veraholt.github.io), built with Jekyll on GitHub Pages.
+Source of [theveraholt.com](https://theveraholt.com), built with Jekyll on GitHub Pages.
 
 ## Books
 
