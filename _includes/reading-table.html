@@ -1,0 +1,15 @@
+{%- assign rt = include.book -%}
+<div class="table-main">
+  <p class="label accent">On the reading table</p>
+  <h2 class="table-title">{{ rt.title }}</h2>
+  <p class="table-meta">{{ rt.author }}{% if rt.year_published %}, {{ rt.year_published }}{% endif %}</p>
+  <a class="button" href="{{ rt.url | relative_url }}">Open the book</a>
+</div>
+<dl class="facts">
+  {%- if rt.genre %}<div><dt>Genre</dt><dd>{{ rt.genre }}</dd></div>{% endif %}
+  {%- if rt.language %}<div><dt>Read in</dt><dd>{{ rt.language }}</dd></div>{% endif %}
+  {%- if rt.translator %}<div><dt>Translated by</dt><dd>{{ rt.translator }}</dd></div>{% endif %}
+  {%- if rt.topics and rt.topics.size > 0 %}<div><dt>Topics</dt><dd>{{ rt.topics | join: ", " }}</dd></div>{% endif %}
+  <div><dt>Favorite</dt><dd>{% if rt.favorite == true %}Yes{% else %}No{% endif %}</dd></div>
+</dl>
+{% include related.html doc=rt here="library" %}

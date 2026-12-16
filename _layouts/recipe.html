@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<article class="piece recipe wrap">
+  <header class="piece-head">
+    {% include crumb.html extra=page.kind %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="lead">{{ page.description }}</p>
+    {%- endif %}
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  <aside class="piece-side">
+  {%- if page.serves or page.time %}
+  <dl class="facts facts-row">
+    {%- if page.serves %}<div><dt>Serves</dt><dd>{{ page.serves }}</dd></div>{% endif %}
+    {%- if page.time %}<div><dt>Time</dt><dd>{{ page.time }}</dd></div>{% endif %}
+  </dl>
+  {%- endif %}
+    {%- if page.ingredients %}
+    <div class="ingredients">
+      <p class="label accent">Ingredients</p>
+      <ul>
+        {%- for i in page.ingredients %}
+        <li>{{ i }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  {% include related.html doc=page here="kitchen" %}
+  </aside>
+</article>

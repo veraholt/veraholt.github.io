@@ -1,48 +1,102 @@
 ---
 layout: default
+body_class: hall
 ---
-<h1 class="visually-hidden">Vera Holt</h1>
-
-<section class="home-section" aria-labelledby="home-journal">
-  <div class="section-head">
-    <h2 id="home-journal" class="label">Journal</h2>
-    {%- if site.posts.size > 0 %}
-    <a class="label" href="{{ '/journal/' | relative_url }}">All entries</a>
-    {%- endif %}
+{%- assign m = site.time | date: "%-m" | plus: 0 -%}
+{%- if m == 12 or m <= 2 %}{% assign season = "Winter" %}{% elsif m <= 5 %}{% assign season = "Spring" %}{% elsif m <= 8 %}{% assign season = "Summer" %}{% else %}{% assign season = "Autumn" %}{% endif -%}
+{%- assign R = site.data.rooms -%}
+<div class="hall wrap">
+  <div class="hall-head">
+    <h1>Ground floor</h1>
+    <p class="label">{{ season }} {{ site.time | date: "%Y" }}</p>
   </div>
-  {%- if site.posts.size > 0 %}
-  <ul class="entry-list">
-    {%- for post in site.posts limit: 4 %}
-    {% include entry.html post=post %}
-    {%- endfor %}
-  </ul>
-  {%- else %}
-  <p class="empty">No entries yet.</p>
-  {%- endif %}
-</section>
 
-{%- assign home_favs = site.books | where: "favorite", true %}
-<section class="home-section" aria-labelledby="home-books">
-  <div class="section-head">
-    <h2 id="home-books" class="label">{% if home_favs.size > 0 %}Favorites{% else %}Bookshelf{% endif %}</h2>
-    {%- if site.books.size > 0 %}
-    <a class="label" href="{{ '/bookshelf/' | relative_url }}">All books</a>
-    {%- endif %}
+  <div class="plan">
+
+    {%- assign r = R[0] %}
+    {%- include latest-book.html %}
+    <a class="tile tile-dark tile-library" href="{{ r.url | relative_url }}">
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{% if site.books.size > 0 %}{% include count.html n=site.books.size one="book" many="books" %}{% else %}{{ r.kind }}{% endif %}</span></span>
+      <span class="tile-body">
+        {%- if latest_book %}
+        <span class="label accent">Latest on the shelf</span>
+        <span class="tile-title">{{ latest_book.title }}</span>
+        <span class="tile-meta">{{ latest_book.author }}{% if latest_book.year_published %}, {{ latest_book.year_published }}{% endif %}</span>
+        {%- endif %}
+        <span class="tile-name">{{ r.name }}</span>
+      </span>
+    </a>
+
+    {%- assign r = R[1] %}
+    {%- assign latest = site.essays | sort: "date" | last %}
+    <a class="tile tile-study" href="{{ r.url | relative_url }}">
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-body">
+        {%- if latest %}
+        <span class="tile-title">{{ latest.title }}</span>
+        <span class="tile-meta">{% if latest.category %}{{ latest.category }}, {% endif %}{{ latest.date | date: "%B %-d" }}</span>
+        {%- endif %}
+        <span class="tile-name">{{ r.name }}</span>
+      </span>
+    </a>
+
+    {%- assign r = R[5] %}
+    {%- assign playlists = site.salon | where: "kind", "Playlist" | sort: "date" %}
+    {%- assign latest = playlists | last %}
+    {%- unless latest %}{% assign latest = site.salon | sort: "date" | last %}{% endunless %}
+    <a class="tile tile-dark tile-salon" href="{{ r.url | relative_url }}">
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-body">
+        {%- if latest %}
+        <span class="label accent">{% if latest.kind == "Playlist" %}Playing now{% else %}{{ latest.kind }}{% endif %}</span>
+        <span class="tile-title">{{ latest.title }}</span>
+        {%- if latest.by %}<span class="tile-meta">{{ latest.by }}{% if latest.year %}, {{ latest.year }}{% endif %}</span>{% endif %}
+        {%- endif %}
+        <span class="tile-name">{{ r.name }}</span>
+      </span>
+    </a>
+
+    {%- assign r = R[2] %}
+    {%- assign latest = site.posts | first %}
+    <a class="tile tile-desk" href="{{ r.url | relative_url }}">
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-body">
+        {%- if latest %}
+        <span class="tile-title">{{ latest.title }}</span>
+        <span class="tile-meta">{% if latest.category %}{{ latest.category }}, {% endif %}{{ latest.date | date: "%B %-d" }}</span>
+        {%- endif %}
+        <span class="tile-name">{{ r.name }}</span>
+      </span>
+    </a>
+
+    {%- assign r = R[3] %}
+    {%- assign latest = site.recipes | sort: "date" | last %}
+    <a class="tile tile-kitchen" href="{{ r.url | relative_url }}">
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-body">
+        {%- if latest %}
+        <span class="tile-title">{{ latest.title }}</span>
+        {%- endif %}
+        <span class="tile-name">{{ r.name }}</span>
+      </span>
+    </a>
+
+    <div class="tile tile-hall">
+      <span class="label">Entrance hall</span>
+      <img src="{{ '/assets/images/logo/display-vera-holt-monogram-ink.svg' | relative_url }}" alt="" width="72" height="72">
+      <span class="label">You are here</span>
+    </div>
+
+    {%- assign r = R[4] %}
+    <a class="tile tile-dressing" href="{{ r.url | relative_url }}">
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-body">
+        {%- if site.data.materials.size > 0 %}
+        <span class="tile-list">{% for mat in site.data.materials %}<span>{{ mat.material }}: {{ mat.origins | join: ", " }}</span>{% endfor %}</span>
+        {%- endif %}
+        <span class="tile-name">{{ r.name }}</span>
+      </span>
+    </a>
+
   </div>
-  {%- if site.books.size > 0 %}
-  {%- if home_favs.size > 0 %}{% assign home_books = home_favs %}{% else %}{% assign home_books = site.books %}{% endif %}
-  <ul class="shelf-grid">
-    {%- for b in home_books limit: 6 %}
-    <li>
-      <a href="{{ b.url | relative_url }}">
-        <span class="label">{{ b.genre }}</span>
-        <span class="title">{{ b.title }}</span>
-        <span class="by">{{ b.author }}</span>
-      </a>
-    </li>
-    {%- endfor %}
-  </ul>
-  {%- else %}
-  <p class="empty">No books listed yet.</p>
-  {%- endif %}
-</section>
+</div>

@@ -1,32 +1,21 @@
 ---
 layout: default
-title: Journal
+title: Desk
+room: desk
 filter: true
 ---
 {%- assign n = site.posts.size -%}
-<header class="page-head">
-  <h1>Journal</h1>
-  {%- if n > 0 %}
-  <p class="label count" data-count="entries" data-one="entry" data-many="entries" aria-live="polite">{{ n }} {% if n == 1 %}entry{% else %}entries{% endif %}</p>
-  {%- endif %}
-</header>
+{%- capture aside -%}{% if n > 0 %}<p class="label count" data-count="entries" data-one="entry" data-many="entries" aria-live="polite">{% include count.html n=n one="entry" many="entries" %}</p>{% endif %}{%- endcapture -%}
+{% include room-head.html aside=aside %}
+<div class="room-body wrap">
 {%- if n > 0 %}
-{%- assign used = site.posts | map: "category" | compact | uniq %}
-<div class="filter" data-filter-bar="entries" role="group" aria-label="Show" hidden>
-  <button type="button" data-filter="all" aria-pressed="true">All</button>
-  {%- for c in site.journal_categories %}
-  <button type="button" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
-  {%- endfor %}
-  {%- for c in used %}{% unless site.journal_categories contains c %}
-  <button type="button" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
-  {%- endunless %}{% endfor %}
-</div>
+{% include field-filter.html items=site.posts list="entries" %}
 <ul id="entries" class="entry-list">
   {%- for post in site.posts %}
   {% include entry.html post=post %}
   {%- endfor %}
 </ul>
-<p class="empty" data-none hidden>No entries in this category yet.</p>
 {%- else %}
 <p class="empty">No entries yet.</p>
 {%- endif %}
+</div>

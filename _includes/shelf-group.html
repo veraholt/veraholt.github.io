@@ -1,0 +1,9 @@
+{%- comment -%} One shelf section: include.books (already sorted), include.name, include.sub. {%- endcomment -%}
+<section class="shelf-group" data-shelf>
+  <ul class="spines">
+    {%- for b in include.books %}
+    {% include spine.html book=b %}
+    {%- endfor %}
+  </ul>
+  <h2 class="group-name"><span class="group-main">{{ include.name }}</span>{% if include.sub and include.sub != "" %}<span class="label">{{ include.sub }}</span>{% endif %}</h2>
+</section>

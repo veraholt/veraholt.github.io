@@ -1,0 +1,2 @@
+{%- assign room = site.data.rooms | where: "id", page.room | first -%}
+<p class="crumb label"><a href="{{ room.url | relative_url }}"><span class="numeral" aria-hidden="true">{{ room.numeral }}</span>{{ room.name }}</a>{% if include.extra %}<span class="sep" aria-hidden="true"></span>{{ include.extra }}{% endif %}</p>

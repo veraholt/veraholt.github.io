@@ -15,6 +15,18 @@ collections:
   books:
     output: true
     permalink: /bookshelf/:name/
+  essays:
+    output: true
+    permalink: /study/:name/
+  recipes:
+    output: true
+    permalink: /kitchen/:name/
+  makers:
+    output: true
+    permalink: /dressing-room/:name/
+  salon:
+    output: true
+    permalink: /salon/:name/
 
 defaults:
   - scope:
@@ -26,22 +38,57 @@ defaults:
       type: books
     values:
       layout: book
+      room: library
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+      room: desk
+  - scope:
+      path: ""
+      type: essays
+    values:
+      layout: essay
+      room: study
+  - scope:
+      path: ""
+      type: recipes
+    values:
+      layout: recipe
+      room: kitchen
+  - scope:
+      path: ""
+      type: makers
+    values:
+      layout: maker
+      room: dressing-room
+  - scope:
+      path: ""
+      type: salon
+    values:
+      layout: salon-piece
+      room: salon
 
 bookshelf_languages:
   - English
   - Russian
   - German
 
-journal_categories:
+# Order of the field filters in the Study and at the Desk. A field shows as a filter once a piece uses it.
+fields:
   - Literature
   - Music
   - Film
   - Fashion
+  - Art
+  - Comedy
+  - Food
+
+salon_kinds:
+  - Playlist
+  - Film
+  - Art
 
 plugins:
   - jekyll-feed

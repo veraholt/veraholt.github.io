@@ -1,0 +1,13 @@
+{%- comment -%} Field filter for include.items, shown when the items use two fields or more. include.list: the id of the list it filters. {%- endcomment -%}
+{%- assign ff_used = include.items | map: "category" | compact | uniq -%}
+{%- assign ff_order = "" | split: "" -%}
+{%- for c in site.fields -%}{%- if ff_used contains c -%}{%- assign ff_order = ff_order | push: c -%}{%- endif -%}{%- endfor -%}
+{%- for c in ff_used -%}{%- unless ff_order contains c -%}{%- assign ff_order = ff_order | push: c -%}{%- endunless -%}{%- endfor -%}
+{%- if ff_order.size > 1 %}
+<div class="filter" data-filter-bar="{{ include.list }}" role="group" aria-label="Field" hidden>
+  <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+  {%- for c in ff_order %}
+  <button type="button" class="pill" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
+  {%- endfor %}
+</div>
+{%- endif -%}

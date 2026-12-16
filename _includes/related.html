@@ -1,0 +1,21 @@
+{%- comment -%} Lists every piece in the house that links to include.doc or that include.doc links to. include.here: the room id where room names are left out. {%- endcomment -%}
+{%- assign rel_all = site.books | concat: site.posts | concat: site.essays | concat: site.recipes | concat: site.makers | concat: site.salon -%}
+{%- assign rel_found = "" | split: "" -%}
+{%- for d in rel_all -%}
+  {%- if d.url != include.doc.url -%}
+    {%- if include.doc.content contains d.url or d.content contains include.doc.url -%}
+      {%- assign rel_found = rel_found | push: d -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if rel_found.size > 0 %}
+<div class="related">
+  <p class="label accent">Elsewhere in the house</p>
+  <ul>
+    {%- for d in rel_found %}
+    {%- assign d_room = site.data.rooms | where: "id", d.room | first %}
+    <li><a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% if d_room and d_room.id != include.here %}<span class="where">, {{ d_room.at }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endif -%}

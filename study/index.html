@@ -1,0 +1,22 @@
+---
+layout: default
+title: Study
+room: study
+filter: true
+---
+{%- assign essays = site.essays | sort: "date" | reverse -%}
+{%- assign n = essays.size -%}
+{%- capture aside -%}{% if n > 0 %}<p class="label count" data-count="essays" data-one="essay" data-many="essays" aria-live="polite">{% include count.html n=n one="essay" many="essays" %}</p>{% endif %}{%- endcapture -%}
+{% include room-head.html aside=aside %}
+<div class="room-body wrap">
+{%- if n > 0 %}
+{% include field-filter.html items=essays list="essays" %}
+<ul id="essays" class="entry-list entry-list-essays">
+  {%- for e in essays %}
+  {% include entry.html post=e %}
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">No essays yet.</p>
+{%- endif %}
+</div>

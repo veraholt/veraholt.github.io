@@ -1,0 +1,32 @@
+---
+layout: default
+title: Salon
+room: salon
+---
+{% include room-head.html %}
+<div class="room-body wrap">
+{%- if site.salon.size > 0 %}
+<div class="salon-walls">
+  {%- for kind in site.salon_kinds %}
+  {%- assign pieces = site.salon | where: "kind", kind | sort: "date" | reverse %}
+  {%- if pieces.size > 0 %}
+  <section class="salon-wall">
+    <h2 class="label accent">{% if kind == "Playlist" %}Playlists{% elsif kind == "Film" %}Films{% else %}{{ kind }}{% endif %}</h2>
+    <ul>
+      {%- for s in pieces %}
+      <li>
+        <a href="{{ s.url | relative_url }}">
+          <span class="title">{{ s.title }}</span>
+          {%- if s.by %}<span class="meta">{{ s.by }}{% if s.year %}, {{ s.year }}{% endif %}</span>{% endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- else %}
+<p class="empty">No playlists, films or art yet.</p>
+{%- endif %}
+</div>

@@ -1,0 +1,25 @@
+---
+layout: default
+title: Kitchen
+room: kitchen
+---
+{%- assign recipes = site.recipes | sort: "date" | reverse -%}
+{% include room-head.html %}
+<div class="room-body wrap">
+{%- if recipes.size > 0 %}
+<ul class="cards">
+  {%- for r in recipes %}
+  <li>
+    <a href="{{ r.url | relative_url }}">
+      <span class="label">{% if r.kind %}{{ r.kind }}{% else %}Recipe{% endif %}</span>
+      <span class="title">{{ r.title }}</span>
+      {%- if r.description %}<span class="desc">{{ r.description }}</span>{% endif %}
+      {%- if r.serves or r.time %}<span class="label meta">{% if r.serves %}Serves {{ r.serves }}{% endif %}{% if r.serves and r.time %}<span class="dot" aria-hidden="true"></span>{% endif %}{{ r.time }}</span>{% endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">No recipes yet.</p>
+{%- endif %}
+</div>

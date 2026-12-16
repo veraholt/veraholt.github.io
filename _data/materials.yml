@@ -1,0 +1,7 @@
+# The Dressing Room ledger: each material and where it comes from. Makers in _makers/ appear under their material.
+- material: Silk
+  origins: [England, Croatia]
+- material: Wool
+  origins: [Ireland, Mongolia]
+- material: Leather
+  origins: [Italy]

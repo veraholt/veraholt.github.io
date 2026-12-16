@@ -4,8 +4,8 @@ title: Page not found
 permalink: /404.html
 sitemap: false
 ---
-<div class="notfound">
-  <img src="{{ '/assets/images/logo/display-vera-holt-monogram-ink.svg' | relative_url }}" alt="" width="200" height="200">
+<div class="notfound wrap">
+  <img src="{{ '/assets/images/logo/display-vera-holt-monogram-ink.svg' | relative_url }}" alt="" width="160" height="160">
   <h1>Page not found</h1>
-  <p class="label links"><a href="{{ '/bookshelf/' | relative_url }}">Bookshelf</a><a href="{{ '/journal/' | relative_url }}">Journal</a><a href="{{ '/' | relative_url }}">Home</a></p>
+  <p class="label links"><a href="{{ '/' | relative_url }}">Entrance hall</a>{% for r in site.data.rooms %}<a href="{{ r.url | relative_url }}">{{ r.name }}</a>{% endfor %}</p>
 </div>

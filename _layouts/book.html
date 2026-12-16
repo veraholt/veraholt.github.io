@@ -1,34 +1,23 @@
 ---
 layout: default
 ---
-<article class="book">
-  <header class="page-head">
-    <p class="label crumb"><a href="{{ '/bookshelf/' | relative_url }}">Bookshelf</a></p>
+<article class="piece book wrap">
+  <header class="piece-head">
+    {% include crumb.html %}
     <h1>{{ page.title }}</h1>
-    <p class="author">{{ page.author }}</p>
+    <p class="byline">{{ page.author }}{% if page.year_published %}, {{ page.year_published }}{% endif %}</p>
   </header>
-  <dl class="facts">
-    {%- if page.translator %}
-    <div><dt>Translated by</dt><dd>{{ page.translator }}</dd></div>
-    {%- endif %}
-    {%- if page.year_published %}
-    <div><dt>First published</dt><dd>{{ page.year_published }}</dd></div>
-    {%- endif %}
-    {%- if page.genre %}
-    <div><dt>Genre</dt><dd>{{ page.genre }}</dd></div>
-    {%- endif %}
-    {%- if page.topics and page.topics.size > 0 %}
-    <div><dt>Topics</dt><dd>{{ page.topics | join: ", " }}</dd></div>
-    {%- endif %}
-    {%- if page.language %}
-    <div><dt>Language</dt><dd>{{ page.language }}</dd></div>
-    {%- endif %}
-    {%- if page.favorite == true %}
-    <div><dt>Shelf</dt><dd class="fav-dd">Favorite</dd></div>
-    {%- endif %}
-  </dl>
   <div class="prose">
 {{ content }}
   </div>
-  <p class="back label"><a href="{{ '/bookshelf/' | relative_url }}">All books</a></p>
+  <aside class="piece-side">
+  <dl class="facts facts-row">
+    {%- if page.genre %}<div><dt>Genre</dt><dd>{{ page.genre }}</dd></div>{% endif %}
+    {%- if page.language %}<div><dt>Read in</dt><dd>{{ page.language }}</dd></div>{% endif %}
+    {%- if page.translator %}<div><dt>Translated by</dt><dd>{{ page.translator }}</dd></div>{% endif %}
+    {%- if page.topics and page.topics.size > 0 %}<div><dt>Topics</dt><dd>{{ page.topics | join: ", " }}</dd></div>{% endif %}
+    {%- if page.favorite == true %}<div><dt>Shelf</dt><dd><span class="fav-swatch" aria-hidden="true"></span>Favorite</dd></div>{% endif %}
+  </dl>
+  {% include related.html doc=page here="library" %}
+  </aside>
 </article>

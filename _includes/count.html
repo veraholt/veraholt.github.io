@@ -1,0 +1,2 @@
+{%- comment -%} Writes a count in words up to twenty: include.n, include.one, include.many. {%- endcomment -%}
+{%- if include.n <= 20 -%}{{ site.data.numbers[include.n] }}{%- else -%}{{ include.n }}{%- endif %} {% if include.n == 1 %}{{ include.one }}{% else %}{{ include.many }}{% endif -%}

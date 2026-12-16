@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="piece maker wrap">
+  <header class="piece-head">
+    {% include crumb.html extra=page.material %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.origin %}
+    <p class="byline">{{ page.origin }}</p>
+    {%- endif %}
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+  <aside class="piece-side">
+  <dl class="facts facts-row">
+    {%- if page.material %}<div><dt>Material</dt><dd>{{ page.material }}</dd></div>{% endif %}
+    {%- if page.makes %}<div><dt>Makes</dt><dd>{{ page.makes }}</dd></div>{% endif %}
+    {%- if page.website %}<div><dt>Maker's site</dt><dd><a href="{{ page.website }}" rel="noopener">{{ page.website | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first }}</a></dd></div>{% endif %}
+  </dl>
+  {% include related.html doc=page here="dressing-room" %}
+  </aside>
+</article>

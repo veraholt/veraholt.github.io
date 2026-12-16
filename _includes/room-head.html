@@ -1,0 +1,11 @@
+{%- assign room = site.data.rooms | where: "id", page.room | first -%}
+{%- comment -%} The head of a room: numeral, name, and an optional aside (include.aside) on the right. {%- endcomment -%}
+<header class="room-head wrap">
+  <div>
+    <p class="numeral" aria-hidden="true">{{ room.numeral }}</p>
+    <h1 class="room-name">{{ room.name }}</h1>
+  </div>
+  {%- if include.aside %}
+  <div class="room-aside">{{ include.aside }}</div>
+  {%- endif %}
+</header>

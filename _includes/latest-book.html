@@ -1,0 +1,3 @@
+{%- comment -%} Sets latest_book: the book with the newest `added` date, else the last book file. {%- endcomment -%}
+{%- assign lb_dated = site.books | where_exp: "b", "b.added" | sort: "added" -%}
+{%- if lb_dated.size > 0 -%}{%- assign latest_book = lb_dated | last -%}{%- else -%}{%- assign latest_book = site.books | last -%}{%- endif -%}

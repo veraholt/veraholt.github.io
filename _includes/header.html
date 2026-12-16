@@ -1,11 +1,10 @@
 <header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo/small-vera-holt-wordmark-ink.svg' | relative_url }}" alt="Vera Holt" width="172" height="20"></a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="{{ '/bookshelf/' | relative_url }}"{% if page.url contains '/bookshelf/' %} aria-current="page"{% endif %}>Bookshelf</a></li>
-        <li><a href="{{ '/journal/' | relative_url }}"{% if page.url contains '/journal/' %} aria-current="page"{% endif %}>Journal</a></li>
-      </ul>
-    </nav>
-  </div>
+  <a class="logo" href="{{ '/' | relative_url }}" aria-label="Vera Holt, entrance hall"><span class="wordmark" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Rooms">
+    <ul>
+      {%- for r in site.data.rooms %}
+      <li><a href="{{ r.url | relative_url }}"{% if room and room.id == r.id %} aria-current="{% if page.url == r.url %}page{% else %}true{% endif %}"{% endif %}>{{ r.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
 </header>

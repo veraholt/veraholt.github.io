@@ -1,11 +1,19 @@
+{%- comment -%} One book spine. Size and color come from the title and author, so a book keeps its spine on every shelf. {%- endcomment -%}
 {%- assign sb = include.book -%}
-<li class="spine" data-fav="{% if sb.favorite == true %}true{% else %}false{% endif %}">
-  <a href="{{ sb.url | relative_url }}">
-    <span class="title">{{ sb.title }}</span>
-    <span class="foot">
-      {%- if sb.favorite == true %}<span class="fav">Favorite</span>{% endif %}
-      {%- if include.show_author %}<span class="by">{{ sb.author }}</span>{% endif %}
-      <span class="label">{% if sb.year_published %}{{ sb.year_published }}{% endif %}{% if sb.year_published and sb.language %}<span class="dot" aria-hidden="true"></span>{% endif %}{% if sb.language %}{{ sb.language }}{% endif %}</span>
-    </span>
-  </a>
-</li>
+{%- assign sp_t = sb.title | size -%}
+{%- assign sp_a = sb.author | size -%}
+{%- assign sp_h = sp_t | times: 37 | plus: sp_a | plus: sp_a | modulo: 80 | plus: 252 -%}
+{%- assign sp_w = sp_t | times: 13 | plus: sp_a | modulo: 22 | plus: 56 -%}
+{%- assign sp_tone = sp_t | plus: sp_a | modulo: 5 -%}
+{%- assign sp_room = sp_h | minus: 84 -%}
+{%- assign sp_fs = 19 -%}
+{%- assign sp_line = sp_t | times: sp_fs | divided_by: 2 -%}
+{%- if sp_line > sp_room -%}{%- assign sp_fs = 16 -%}{%- assign sp_line = sp_t | times: sp_fs | divided_by: 2 -%}{%- endif -%}
+{%- assign sp_lines = sp_line | plus: sp_room | minus: 1 | divided_by: sp_room -%}
+{%- assign sp_need = sp_lines | times: sp_fs | times: 6 | divided_by: 5 | plus: 26 -%}
+{%- if sp_need > sp_w -%}{%- assign sp_w = sp_need -%}{%- endif -%}
+<li class="spine-slot"><a class="spine spine-{{ sp_tone }}" href="{{ sb.url | relative_url }}" data-book="{{ sb.slug }}" data-fav="{% if sb.favorite == true %}true{% else %}false{% endif %}" style="--h:{{ sp_h }};--w:{{ sp_w }};--fs:{{ sp_fs }}" aria-label="{{ sb.title | escape }}, {{ sb.author | escape }}{% if sb.favorite == true %}, favorite{% endif %}">
+  <span class="spine-band" aria-hidden="true"></span>
+  <span class="spine-title" aria-hidden="true">{{ sb.title }}</span>
+  <span class="spine-year" aria-hidden="true">{{ sb.year_published }}</span>
+</a></li>

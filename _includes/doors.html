@@ -1,0 +1,18 @@
+{%- comment -%} Doors at the foot of a room: the entrance hall, the room before and the room after, in the order of _data/rooms.yml. {%- endcomment -%}
+{%- assign rooms = site.data.rooms -%}
+{%- assign last_i = rooms.size | minus: 1 -%}
+{%- for r in rooms -%}{%- if r.id == room.id -%}{%- assign room_i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- if room_i == 0 -%}{%- assign prev_i = last_i -%}{%- else -%}{%- assign prev_i = room_i | minus: 1 -%}{%- endif -%}
+{%- if room_i == last_i -%}{%- assign next_i = 0 -%}{%- else -%}{%- assign next_i = room_i | plus: 1 -%}{%- endif -%}
+{%- assign next_room = rooms[next_i] -%}
+{%- assign prev_room = rooms[prev_i] -%}
+<nav class="doors wrap" aria-label="Doors">
+  {%- if page.url != room.url %}
+  <a href="{{ room.url | relative_url }}">{% include door.svg.html %}<span><span class="label">Back to</span><span class="door-name">{{ room.name }}</span></span></a>
+  {%- endif %}
+  <a href="{{ '/' | relative_url }}">{% include door.svg.html %}<span><span class="label">{% if page.url == room.url %}Back to{% else %}Through to{% endif %}</span><span class="door-name">Entrance hall</span></span></a>
+  <a href="{{ next_room.url | relative_url }}">{% include door.svg.html %}<span><span class="label">Through to</span><span class="door-name">{{ next_room.name }}</span></span></a>
+  {%- if page.url == room.url %}
+  <a href="{{ prev_room.url | relative_url }}">{% include door.svg.html %}<span><span class="label">Through to</span><span class="door-name">{{ prev_room.name }}</span></span></a>
+  {%- endif %}
+</nav>

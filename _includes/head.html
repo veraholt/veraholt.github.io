@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="{% if tone == "dark" %}#141414{% else %}#F7F4EE{% endif %}">
 {%- if page.collection == "books" %}
 {%- capture book_desc -%}{%- if page.description -%}{{ page.description }}{%- else -%}{{ page.content | strip_html | normalize_whitespace | truncate: 160 }}{%- endif -%}{%- endcapture %}
 <title>{{ page.title | escape }}, {{ page.author | escape }} | {{ site.title }}</title>

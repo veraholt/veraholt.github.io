@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+{%- if page.room %}{% assign room = site.data.rooms | where: "id", page.room | first %}{% else %}{% assign room = nil %}{% endif %}
+{%- if room %}{% assign tone = room.tone %}{% else %}{% assign tone = "light" %}{% endif %}
 {% include head.html %}
 </head>
-<body>
+<body class="tone-{{ tone }}{% if room %} room-{{ room.id }}{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
 {% include header.html %}
-<main id="main" class="wrap">
+<main id="main">
 {{ content }}
+{%- if room %}
+{% include doors.html %}
+{%- endif %}
 </main>
 {% include footer.html %}
 {%- if page.filter %}

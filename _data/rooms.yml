@@ -1,0 +1,43 @@
+# The rooms of the house, in order. The doors at the foot of each room lead to the room before and the room after.
+- id: library
+  numeral: I
+  name: Library
+  url: /bookshelf/
+  kind: Books
+  tone: dark
+  at: in the Library
+- id: study
+  numeral: II
+  name: Study
+  url: /study/
+  kind: Essays
+  tone: light
+  at: in the Study
+- id: desk
+  numeral: III
+  name: Desk
+  url: /journal/
+  kind: Journal
+  tone: light
+  at: at the Desk
+- id: kitchen
+  numeral: IV
+  name: Kitchen
+  url: /kitchen/
+  kind: Recipes
+  tone: light
+  at: in the Kitchen
+- id: dressing-room
+  numeral: V
+  name: Dressing Room
+  url: /dressing-room/
+  kind: Makers and materials
+  tone: light
+  at: in the Dressing Room
+- id: salon
+  numeral: VI
+  name: Salon
+  url: /salon/
+  kind: Songs, films, art
+  tone: dark
+  at: in the Salon
