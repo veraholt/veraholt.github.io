@@ -335,13 +335,17 @@ dd .fav-swatch {
   color: var(--accent);
 }
 
-.wordmark {
-  display: block;
-  width: 155px;
-  height: 18px;
-  background: currentColor;
-  -webkit-mask: url("../images/logo/small-vera-holt-wordmark-ink.svg") no-repeat left center / contain;
-  mask: url("../images/logo/small-vera-holt-wordmark-ink.svg") no-repeat left center / contain;
+.logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .site-nav ul {
