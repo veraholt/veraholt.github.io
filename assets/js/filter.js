@@ -15,7 +15,7 @@
     function apply(value) {
       var shown = 0;
       Array.prototype.forEach.call(items, function (item) {
-        var match = value === "all" || item.getAttribute("data-category") === value;
+        var match = value === "all" || (" " + item.getAttribute("data-tags") + " ").indexOf(" " + value + " ") !== -1;
         item.hidden = !match;
         if (match) shown += 1;
       });

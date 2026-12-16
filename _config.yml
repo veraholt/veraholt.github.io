@@ -75,21 +75,6 @@ bookshelf_languages:
   - Russian
   - German
 
-# Order of the field filters in the Study and at the Desk. A field shows as a filter once a piece uses it.
-fields:
-  - Literature
-  - Music
-  - Film
-  - Fashion
-  - Art
-  - Comedy
-  - Food
-
-salon_kinds:
-  - Playlist
-  - Film
-  - Art
-
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

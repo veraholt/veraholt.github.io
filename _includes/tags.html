@@ -1,0 +1,2 @@
+{%- comment -%} The tags of include.item, if it has any. {%- endcomment -%}
+{%- if include.item.tags and include.item.tags.size > 0 -%}<span class="tags label">{{ include.item.tags | join: ", " }}</span>{%- endif -%}

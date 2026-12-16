@@ -1,11 +1,11 @@
 {%- assign p = include.post -%}
-<li class="entry" data-item data-category="{{ p.category | slugify }}">
+<li class="entry" data-item data-tags="{% for t in p.tags %}{{ t | slugify }} {% endfor %}">
   <a href="{{ p.url | relative_url }}">
     <span class="when label"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%B %-d, %Y" }}</time></span>
     <span class="body">
       <span class="title">{{ p.title }}</span>
       {%- if p.description %}<span class="desc">{{ p.description }}</span>{% endif %}
     </span>
-    <span class="cat label">{{ p.category }}</span>
+    {% include tags.html item=p %}
   </a>
 </li>

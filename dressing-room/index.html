@@ -2,43 +2,23 @@
 layout: default
 title: Dressing Room
 room: dressing-room
+filter: true
 ---
+{%- assign makers = site.makers | sort: "title" -%}
 {% include room-head.html %}
 <div class="room-body wrap">
-{%- assign listed = "" | split: "" %}
-{%- if site.data.materials.size > 0 %}
-<div class="ledger">
-  {%- for mat in site.data.materials %}
-  {%- assign mat_makers = site.makers | where: "material", mat.material | sort: "title" %}
-  <section class="ledger-row">
-    <h2 class="ledger-material">{{ mat.material }}</h2>
-    <p class="ledger-origins">{{ mat.origins | join: ", " }}</p>
-    <ul class="ledger-makers">
-      {%- for mk in mat_makers %}
-      <li><a href="{{ mk.url | relative_url }}">{{ mk.title }}</a>{% if mk.origin %}<span class="where">{{ mk.origin }}</span>{% endif %}</li>
-      {%- endfor %}
-    </ul>
-  </section>
+{%- if makers.size > 0 %}
+{% include tag-filter.html items=makers list="makers" %}
+<ul id="makers" class="ledger">
+  {%- for mk in makers %}
+  <li class="ledger-row" data-item data-tags="{% for t in mk.tags %}{{ t | slugify }} {% endfor %}">
+    <h2 class="ledger-material"><a href="{{ mk.url | relative_url }}">{{ mk.title }}</a></h2>
+    <p class="ledger-origins">{{ mk.origin }}</p>
+    <p class="ledger-makes">{% if mk.makes %}{{ mk.makes }}{% endif %}{% include tags.html item=mk %}</p>
+  </li>
   {%- endfor %}
-</div>
-{%- endif %}
-{%- assign known = site.data.materials | map: "material" %}
-{%- assign other_makers = "" | split: "" %}
-{%- for mk in site.makers %}{% unless known contains mk.material %}{% assign other_makers = other_makers | push: mk %}{% endunless %}{% endfor %}
-{%- if other_makers.size > 0 %}
-<div class="ledger">
-  {%- assign other_groups = other_makers | group_by: "material" | sort: "name" %}
-  {%- for g in other_groups %}
-  <section class="ledger-row">
-    <h2 class="ledger-material">{% if g.name == "" or g.name == nil %}Other{% else %}{{ g.name }}{% endif %}</h2>
-    <p class="ledger-origins">{{ g.items | map: "origin" | compact | uniq | join: ", " }}</p>
-    <ul class="ledger-makers">
-      {%- for mk in g.items %}
-      <li><a href="{{ mk.url | relative_url }}">{{ mk.title }}</a>{% if mk.origin %}<span class="where">{{ mk.origin }}</span>{% endif %}</li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endfor %}
-</div>
+</ul>
+{%- else %}
+<p class="empty">No makers yet.</p>
 {%- endif %}
 </div>

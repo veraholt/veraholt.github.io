@@ -9,7 +9,7 @@ filter: true
 {% include room-head.html aside=aside %}
 <div class="room-body wrap">
 {%- if n > 0 %}
-{% include field-filter.html items=site.posts list="entries" %}
+{% include tag-filter.html items=site.posts list="entries" %}
 <ul id="entries" class="entry-list">
   {%- for post in site.posts %}
   {% include entry.html post=post %}

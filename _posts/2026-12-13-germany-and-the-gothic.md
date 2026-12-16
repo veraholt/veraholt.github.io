@@ -1,6 +1,5 @@
 ---
 title: Germany and the Gothic
-category: Literature
 description: Faust in Auerbachs Keller, Walpurgis Night on the Brocken, a ballad Stoker quotes in German, and the Leipzig ghost stories read at Lake Geneva in 1816.
 ---
 Goethe came to Leipzig in 1765, at sixteen, to study law, and the wine cellar Auerbachs Keller became his favorite. I came to Leipzig in 2023, at nineteen, to study physics, and Auerbachs Keller became my favorite as well. Two paintings by Andreas Bretschneider from 1625 are the oldest furnishings of the cellar; they show the legend of Doctor Faust drinking with students and riding out of the door on a wine barrel. In [*Faust I*](/bookshelf/faust/) (1808) Auerbachs Keller is the first place Mephistopheles takes Faust after their pact. Mephistopheles drills holes in the table, each student's wine pours out of the wood, the spilled wine bursts into flame, and the two strangers vanish. Goethe keeps the barrel ride offstage; after they are gone, the student Altmayer swears he saw the stranger ride out of the cellar door „auf einem Fasse“, on a barrel.

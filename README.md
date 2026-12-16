@@ -10,7 +10,7 @@ The site is a house of six rooms, listed in `_data/rooms.yml`. The home page is 
 | II Study | `/study/` | `_essays/` |
 | III Desk | `/journal/` | `_posts/` |
 | IV Kitchen | `/kitchen/` | `_recipes/` |
-| V Dressing Room | `/dressing-room/` | `_makers/` and `_data/materials.yml` |
+| V Dressing Room | `/dressing-room/` | `_makers/` |
 | VI Salon | `/salon/` | `_salon/` |
 
 ## Library
@@ -36,6 +36,16 @@ The note on the book goes here, in Markdown.
 
 Each book gets its own spine, sized and colored from its title and author. A favorite carries a camel band. "Elsewhere in the house" lists every piece that links to the book or that the book links to.
 
+## Tags
+
+A piece in the Study, Desk, Kitchen, Dressing Room or Salon can carry tags, written with the piece:
+
+```yaml
+tags: [Godard, Paris]
+```
+
+Tags show on the piece and in its room's list. A room shows a tag filter once its pieces carry two tags or more. A piece without tags shows none.
+
 ## Study and Desk
 
 Essays go in `_essays/`, one file each, named after the title; the address is `/study/title/`. Journal entries go in `_posts/`, named `YYYY-MM-DD-title.md`; the address is `/journal/title/`.
@@ -44,59 +54,59 @@ Essays go in `_essays/`, one file each, named after the title; the address is `/
 ---
 title: Title
 date: 2026-12-20
-category: Literature
 description: One sentence shown in the lists and in search results.
+tags: []
 ---
 ```
 
-`date` is only needed in essays; entries take it from the file name. `category` is the field. The order of the field filters comes from `fields` in `_config.yml`; a filter appears once two fields are in use.
+`date` is only needed in essays; entries take it from the file name.
 
 ## Kitchen
 
-One file per recipe or note in `_recipes/`; the address is `/kitchen/title/`.
+One file per piece in `_recipes/`; the address is `/kitchen/title/`.
 
 ```yaml
 ---
-title: Recipe title
+title: Title
 date: 2026-12-20
-kind: Recipe
 serves: 2
 time: 40 minutes
 ingredients:
   - 200 g buckwheat
   - 1 onion
 description: One sentence.
+tags: []
 ---
 The method goes here.
 ```
 
-`kind` is Recipe for a recipe and Note for writing on diet and food.
+`serves`, `time` and `ingredients` are left out of a piece that is not a recipe.
 
 ## Dressing Room
 
-`_data/materials.yml` holds each material and where it comes from. One file per maker in `_makers/`; the address is `/dressing-room/maker-name/`.
+One file per maker in `_makers/`; the address is `/dressing-room/maker-name/`. Makers are listed by name.
 
 ```yaml
 ---
 title: Maker Name
-material: Wool
+date: 2026-12-20
 origin: Donegal, Ireland
 makes: Scarves and throws
 website: https://maker.example
+tags: []
 ---
 How and where the maker's pieces are bought.
 ```
 
-A maker appears in the ledger under its material. Links go to the maker's own site, with no prices or commissions.
+Links go to the maker's own site, with no prices or commissions.
 
 ## Salon
 
-One file per playlist, film or work of art in `_salon/`; the address is `/salon/title/`.
+One file per piece in `_salon/`; the address is `/salon/title/`.
 
 ```yaml
 ---
-title: Playlist title
-kind: Playlist
+title: Title
 date: 2026-12-20
 by: Artist or director
 year: 1960
@@ -105,10 +115,11 @@ links:
     url: https://open.spotify.com/playlist/...
   - label: Apple Music
     url: https://music.apple.com/...
+tags: []
 ---
 ```
 
-`kind` is Playlist, Film or Art. The newest playlist shows in the entrance hall under Playing now.
+The newest piece in each room shows in the entrance hall.
 
 ## Images
 

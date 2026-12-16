@@ -2,21 +2,16 @@
 layout: default
 body_class: hall
 ---
-{%- assign m = site.time | date: "%-m" | plus: 0 -%}
-{%- if m == 12 or m <= 2 %}{% assign season = "Winter" %}{% elsif m <= 5 %}{% assign season = "Spring" %}{% elsif m <= 8 %}{% assign season = "Summer" %}{% else %}{% assign season = "Autumn" %}{% endif -%}
 {%- assign R = site.data.rooms -%}
 <div class="hall wrap">
-  <div class="hall-head">
-    <h1>Ground floor</h1>
-    <p class="label">{{ season }} {{ site.time | date: "%Y" }}</p>
-  </div>
+  <h1 class="visually-hidden">Vera Holt</h1>
 
   <div class="plan">
 
     {%- assign r = R[0] %}
     {%- include latest-book.html %}
     <a class="tile tile-dark tile-library" href="{{ r.url | relative_url }}">
-      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{% if site.books.size > 0 %}{% include count.html n=site.books.size one="book" many="books" %}{% else %}{{ r.kind }}{% endif %}</span></span>
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span>{% if site.books.size > 0 %}<span class="label">{% include count.html n=site.books.size one="book" many="books" %}</span>{% endif %}</span>
       <span class="tile-body">
         {%- if latest_book %}
         <span class="label accent">Latest on the shelf</span>
@@ -30,25 +25,22 @@ body_class: hall
     {%- assign r = R[1] %}
     {%- assign latest = site.essays | sort: "date" | last %}
     <a class="tile tile-study" href="{{ r.url | relative_url }}">
-      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span></span>
       <span class="tile-body">
         {%- if latest %}
         <span class="tile-title">{{ latest.title }}</span>
-        <span class="tile-meta">{% if latest.category %}{{ latest.category }}, {% endif %}{{ latest.date | date: "%B %-d" }}</span>
+        <span class="tile-meta">{{ latest.date | date: "%B %-d" }}</span>
         {%- endif %}
         <span class="tile-name">{{ r.name }}</span>
       </span>
     </a>
 
     {%- assign r = R[5] %}
-    {%- assign playlists = site.salon | where: "kind", "Playlist" | sort: "date" %}
-    {%- assign latest = playlists | last %}
-    {%- unless latest %}{% assign latest = site.salon | sort: "date" | last %}{% endunless %}
+    {%- assign latest = site.salon | sort: "date" | last %}
     <a class="tile tile-dark tile-salon" href="{{ r.url | relative_url }}">
-      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span></span>
       <span class="tile-body">
         {%- if latest %}
-        <span class="label accent">{% if latest.kind == "Playlist" %}Playing now{% else %}{{ latest.kind }}{% endif %}</span>
         <span class="tile-title">{{ latest.title }}</span>
         {%- if latest.by %}<span class="tile-meta">{{ latest.by }}{% if latest.year %}, {{ latest.year }}{% endif %}</span>{% endif %}
         {%- endif %}
@@ -59,11 +51,11 @@ body_class: hall
     {%- assign r = R[2] %}
     {%- assign latest = site.posts | first %}
     <a class="tile tile-desk" href="{{ r.url | relative_url }}">
-      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span></span>
       <span class="tile-body">
         {%- if latest %}
         <span class="tile-title">{{ latest.title }}</span>
-        <span class="tile-meta">{% if latest.category %}{{ latest.category }}, {% endif %}{{ latest.date | date: "%B %-d" }}</span>
+        <span class="tile-meta">{{ latest.date | date: "%B %-d" }}</span>
         {%- endif %}
         <span class="tile-name">{{ r.name }}</span>
       </span>
@@ -72,7 +64,7 @@ body_class: hall
     {%- assign r = R[3] %}
     {%- assign latest = site.recipes | sort: "date" | last %}
     <a class="tile tile-kitchen" href="{{ r.url | relative_url }}">
-      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span></span>
       <span class="tile-body">
         {%- if latest %}
         <span class="tile-title">{{ latest.title }}</span>
@@ -82,17 +74,17 @@ body_class: hall
     </a>
 
     <div class="tile tile-hall">
-      <span class="label">Entrance hall</span>
       <img src="{{ '/assets/images/logo/display-vera-holt-monogram-ink.svg' | relative_url }}" alt="" width="72" height="72">
-      <span class="label">You are here</span>
     </div>
 
     {%- assign r = R[4] %}
+    {%- assign latest = site.makers | sort: "date" | last %}
     <a class="tile tile-dressing" href="{{ r.url | relative_url }}">
-      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span><span class="label">{{ r.kind }}</span></span>
+      <span class="tile-top"><span class="numeral">{{ r.numeral }}</span></span>
       <span class="tile-body">
-        {%- if site.data.materials.size > 0 %}
-        <span class="tile-list">{% for mat in site.data.materials %}<span>{{ mat.material }}: {{ mat.origins | join: ", " }}</span>{% endfor %}</span>
+        {%- if latest %}
+        <span class="tile-title">{{ latest.title }}</span>
+        {%- if latest.origin %}<span class="tile-meta">{{ latest.origin }}</span>{% endif %}
         {%- endif %}
         <span class="tile-name">{{ r.name }}</span>
       </span>

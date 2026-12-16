@@ -3,12 +3,15 @@ layout: default
 ---
 <article class="piece post wrap">
   <header class="piece-head">
-    {% include crumb.html extra=page.category %}
+    {% include crumb.html %}
     <h1>{{ page.title }}</h1>
     {%- if page.description %}
     <p class="lead">{{ page.description }}</p>
     {%- endif %}
     <p class="label date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+    {%- if page.tags and page.tags.size > 0 %}
+    <p class="piece-tags">{% include tags.html item=page %}</p>
+    {%- endif %}
   </header>
   <div class="prose">
 {{ content }}

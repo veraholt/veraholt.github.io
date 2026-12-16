@@ -1,0 +1,10 @@
+{%- comment -%} Tag filter for include.items, shown once the items carry two tags or more. include.list: the id of the list it filters. {%- endcomment -%}
+{%- assign tf_tags = include.items | map: "tags" | join: "|" | split: "|" | uniq | sort_natural -%}
+{%- if tf_tags.size > 1 %}
+<div class="filter" data-filter-bar="{{ include.list }}" role="group" aria-label="Tags" hidden>
+  <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+  {%- for t in tf_tags %}{% if t != "" %}
+  <button type="button" class="pill" data-filter="{{ t | slugify }}" aria-pressed="false">{{ t }}</button>
+  {%- endif %}{% endfor %}
+</div>
+{%- endif -%}

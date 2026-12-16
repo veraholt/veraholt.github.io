@@ -161,7 +161,6 @@ h4,
 .entry .title,
 .cards .title,
 .ledger-material,
-.ledger-makers a,
 .salon-wall .title,
 .post-nav .title,
 .prose blockquote {
@@ -1106,7 +1105,7 @@ a.tile:hover .tile-name {
   color: var(--muted);
 }
 
-.entry .cat {
+.entry .tags {
   text-align: right;
 }
 
@@ -1162,16 +1161,15 @@ a.tile:hover .tile-name {
 /* Dressing Room */
 
 .ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--fg);
-}
-
-.ledger + .ledger {
-  margin-top: 4rem;
 }
 
 .ledger-row {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
   align-items: baseline;
   gap: 2rem;
   padding: 2rem 0;
@@ -1179,8 +1177,12 @@ a.tile:hover .tile-name {
 }
 
 .ledger-material {
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   line-height: 1;
+}
+
+.ledger-material a {
+  text-decoration: none;
 }
 
 .ledger-origins {
@@ -1191,63 +1193,36 @@ a.tile:hover .tile-name {
   color: var(--accent);
 }
 
-.ledger-makers {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ledger-makers li {
+.ledger-makes {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  line-height: 1.4;
-}
-
-.ledger-makers li + li {
-  margin-top: 0.5rem;
-}
-
-.ledger-makers a {
-  font-size: 1.375rem;
-  text-decoration: none;
-}
-
-.ledger-makers .where {
-  font-size: 0.8125rem;
-  color: var(--muted);
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 /* Salon */
 
-.salon-walls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 3rem;
-}
-
 .salon-wall {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--camel);
-}
-
-.salon-wall h2 {
-  margin-bottom: 1.5rem;
-}
-
-.salon-wall ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0 3rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--camel);
 }
 
-.salon-wall li + li {
-  margin-top: 1.25rem;
+.salon-wall li {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .salon-wall a {
   display: flex;
   flex-direction: column;
+  gap: 0.25rem;
   text-decoration: none;
 }
 
@@ -1260,6 +1235,14 @@ a.tile:hover .tile-name {
 .salon-wall .meta {
   font-size: 0.875rem;
   color: var(--muted);
+}
+
+.salon-wall a:hover .title {
+  color: var(--accent);
+}
+
+.piece-tags {
+  margin: 1.5rem 0 0;
 }
 
 /* Doors */
@@ -1424,7 +1407,7 @@ a.tile:hover .tile-name {
     order: -1;
   }
 
-  .entry .cat {
+  .entry .tags {
     text-align: left;
   }
 

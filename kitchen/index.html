@@ -2,16 +2,18 @@
 layout: default
 title: Kitchen
 room: kitchen
+filter: true
 ---
 {%- assign recipes = site.recipes | sort: "date" | reverse -%}
 {% include room-head.html %}
 <div class="room-body wrap">
 {%- if recipes.size > 0 %}
-<ul class="cards">
+{% include tag-filter.html items=recipes list="recipes" %}
+<ul id="recipes" class="cards">
   {%- for r in recipes %}
-  <li>
+  <li data-item data-tags="{% for t in r.tags %}{{ t | slugify }} {% endfor %}">
     <a href="{{ r.url | relative_url }}">
-      <span class="label">{% if r.kind %}{{ r.kind }}{% else %}Recipe{% endif %}</span>
+      {% include tags.html item=r %}
       <span class="title">{{ r.title }}</span>
       {%- if r.description %}<span class="desc">{{ r.description }}</span>{% endif %}
       {%- if r.serves or r.time %}<span class="label meta">{% if r.serves %}Serves {{ r.serves }}{% endif %}{% if r.serves and r.time %}<span class="dot" aria-hidden="true"></span>{% endif %}{{ r.time }}</span>{% endif %}
